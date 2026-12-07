@@ -1356,14 +1356,14 @@ describe('Zod4', () => {
       }
     );
 
-    it('should fall back to a generic error for a record key outside the schema, rather than naming the key', async () => {
+    it('should reject', async () => {
       const file = csvFile([
         ['subjectID', 'date', 'items'],
         ['subject1', '2024-01-01', 'RECORD_ARRAY(unknown:a)']
       ]);
       await expectRejection(
         processInstrumentCSV(file, instrumentWith(z4.object({ items: z4.array(z4.object({ name: z4.string() })) }))),
-        'Could not parse the CSV file'
+        '"Unknown key 'unknown' in RECORD_ARRAY: expected one of name at column name: 'items' and row number '1'"'
       );
     });
 
